@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العربية.. حكاية ما تملّ — عرض شرائح إذاعة اللغة العربية</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchmentBg: '#F4EFE6',
+            parchmentDeep: '#E8DFD0',
+            inkCharcoal: '#231F1A',
+            inkMuted: '#5A5045',
+            burgundyRich: '#7A2E2E',
+            burgundySoft: '#964242',
+            brassGold: '#B08D57',
+            brassLight: '#CBB084',
+          },
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --parchment-bg: #F4EFE6;
+      --parchment-deep: #E8DFD0;
+      --ink-charcoal: #231F1A;
+      --ink-muted: #5A5045;
+      --burgundy-rich: #7A2E2E;
+      --brass-gold: #B08D57;
+      --brass-light: #CBB084;
+    }
+
+    body {
+      background-color: #E3D9C8;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 252, 245, 0.7) 0%, transparent 65%),
+        radial-gradient(circle at 50% 100%, rgba(176, 141, 87, 0.14) 0%, transparent 60%);
+      color: var(--ink-charcoal);
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    /* Warm aged parchment stage with delicate paper grain texture */
+    .manuscript-stage {
+      background-color: var(--parchment-bg);
+      background-image:
+        radial-gradient(ellipse at 50% 50%, rgba(255, 253, 248, 0.65) 0%, rgba(232, 223, 208, 0.45) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle floating Arabic calligraphy watermarks */
+    .calligraphy-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cal-letter {
+      position: absolute;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      color: rgba(122, 46, 46, 0.055);
+      user-select: none;
+      line-height: 1;
+      animation: driftWatermark 22s ease-in-out infinite alternate;
+    }
+
+    .cal-letter.brass {
+      color: rgba(176, 141, 87, 0.085);
+    }
+
+    @keyframes driftWatermark {
+      0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      100% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 2.5deg)); }
+    }
+
+    /* Responsive 16:9 presentation stage */
+    .stage-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow:
+        0 24px 55px -16px rgba(35, 31, 26, 0.25),
+        0 0 0 1px rgba(176, 141, 87, 0.45);
+    }
+
+    .stage-wrapper:fullscreen,
+    .stage-wrapper:-webkit-full-screen {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Fine double-lined manuscript page borders */
+    .border-outer {
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(176, 141, 87, 0.55);
+      border-radius: 0.65rem;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .border-inner {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(122, 46, 46, 0.25);
+      border-radius: 0.5rem;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Corner arabesque flourishes (pure SVG) */
+    .corner-flourish {
+      position: absolute;
+      width: clamp(32px, 4.2vw, 54px);
+      height: clamp(32px, 4.2vw, 54px);
+      color: var(--brass-gold);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.85;
+    }
+    .corner-tl { top: 14px; left: 14px; transform: scaleX(-1); }
+    .corner-tr { top: 14px; right: 14px; }
+    .corner-bl { bottom: 14px; left: 14px; transform: scale(-1, -1); }
+    .corner-br { bottom: 14px; right: 14px; transform: scaleY(-1); }
+
+    /* Editorial plaque / card */
+    .editorial-card {
+      background: rgba(255, 252, 246, 0.78);
+      border: 1px solid rgba(176, 141, 87, 0.45);
+      box-shadow: 0 12px 32px rgba(35, 31, 26, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Highlighted Quran manuscript plate */
+    .verse-frame {
+      background: linear-gradient(160deg, #FCF9F2 0%, #EFE6D5 100%);
+      border: 2px solid var(--brass-gold);
+      box-shadow:
+        0 16px 36px rgba(35, 31, 26, 0.09),
+        inset 0 0 0 5px rgba(122, 46, 46, 0.06);
+    }
+
+    /* Slide transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: clamp(1.5rem, 4.5vw, 4.5rem);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(0.985);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.6s;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Progress dots */
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: rgba(176, 141, 87, 0.3);
+      border: 1px solid rgba(122, 46, 46, 0.25);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 28px;
+      background-color: var(--burgundy-rich);
+      border-color: var(--brass-gold);
+    }
+
+    /* Minimal heritage navigation buttons */
+    .ctrl-btn {
+      background: rgba(252, 249, 242, 0.92);
+      border: 1px solid rgba(176, 141, 87, 0.55);
+      color: var(--ink-charcoal);
+      box-shadow: 0 2px 8px rgba(35, 31, 26, 0.06);
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--burgundy-rich);
+      border-color: var(--burgundy-rich);
+      color: #F4EFE6;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* Mobile fallback */
+    @media (max-width: 640px) {
+      .stage-wrapper {
+        aspect-ratio: auto;
+        min-height: 76vh;
+      }
+      .corner-flourish {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    /* Sleek top progress bar animation */
+    @keyframes progressSweep {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .autoplay-bar-fill {
+      animation: progressSweep var(--slide-duration, 10s) linear forwards;
+    }
+
+    /* Heritage audio bar styling */
+    .audio-dock {
+      background: rgba(252, 249, 242, 0.92);
+      border: 1px solid rgba(176, 141, 87, 0.55);
+      box-shadow: 0 8px 24px rgba(35, 31, 26, 0.08);
+    }
+
+    audio#radioAudio {
+      height: 38px;
+      accent-color: #7A2E2E;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-center p-3 sm:p-6">
+
+  <!-- Main Presentation Stage (16:9) -->
+  <main id="stage" class="stage-wrapper manuscript-stage select-none" aria-label="عرض شرائح إذاعة اللغة العربية">
+
+    <!-- Sleek Top Auto-play Progress Bar in Antique Bronze -->
+    <div class="absolute top-0 inset-x-0 h-1.5 bg-parchmentDeep/80 z-20 overflow-hidden">
+      <div id="autoplay-progress" class="h-full bg-gradient-to-r from-brassGold via-burgundyRich to-brassGold w-0"></div>
+    </div>
+
+    <!-- Layered Artistic Arabic Calligraphy Watermarks -->
+    <div class="calligraphy-layer" aria-hidden="true">
+      <span class="cal-letter" style="top: 6%; right: 6%; font-size: clamp(4.5rem, 11vw, 9rem); --rot: -8deg; animation-delay: 0s;">ض</span>
+      <span class="cal-letter brass" style="top: 10%; left: 7%; font-size: clamp(4rem, 10vw, 8.2rem); --rot: 10deg; animation-delay: -3s;">ع</span>
+      <span class="cal-letter brass" style="top: 40%; right: 10%; font-size: clamp(3.5rem, 8vw, 6.8rem); --rot: 6deg; animation-delay: -6s;">ر</span>
+      <span class="cal-letter" style="top: 38%; left: 10%; font-size: clamp(3.8rem, 8.5vw, 7.2rem); --rot: -10deg; animation-delay: -2s;">ب</span>
+      <span class="cal-letter brass" style="bottom: 16%; right: 9%; font-size: clamp(3.8rem, 8.5vw, 7rem); --rot: -5deg; animation-delay: -5s;">ي</span>
+      <span class="cal-letter" style="bottom: 15%; left: 16%; font-size: clamp(3.5rem, 8vw, 6.8rem); --rot: 12deg; animation-delay: -8s;">هـ</span>
+      <span class="cal-letter" style="top: 22%; right: 30%; font-size: clamp(3rem, 6.5vw, 5.4rem); --rot: 8deg; animation-delay: -4s;">ن</span>
+      <span class="cal-letter brass" style="bottom: 24%; left: 32%; font-size: clamp(3.2rem, 7vw, 5.8rem); --rot: -7deg; animation-delay: -7s;">ق</span>
+    </div>
+
+    <!-- Fine Double-Lined Manuscript Page Borders -->
+    <div class="border-outer"></div>
+    <div class="border-inner"></div>
+
+    <!-- Corner Arabesque Flourishes -->
+    <svg class="corner-flourish corner-tr" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M56 4H18C10 4 4 10 4 18V56" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M46 10H22C15 10 10 15 10 22V46" stroke="#7A2E2E" stroke-width="1" stroke-opacity="0.6"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+    <svg class="corner-flourish corner-tl" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M56 4H18C10 4 4 10 4 18V56" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M46 10H22C15 10 10 15 10 22V46" stroke="#7A2E2E" stroke-width="1" stroke-opacity="0.6"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+    <svg class="corner-flourish corner-br" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M56 4H18C10 4 4 10 4 18V56" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M46 10H22C15 10 10 15 10 22V46" stroke="#7A2E2E" stroke-width="1" stroke-opacity="0.6"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+    <svg class="corner-flourish corner-bl" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M56 4H18C10 4 4 10 4 18V56" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M46 10H22C15 10 10 15 10 22V46" stroke="#7A2E2E" stroke-width="1" stroke-opacity="0.6"/>
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+    </svg>
+
+    <!-- Top Subtle Header Badge -->
+    <div class="absolute top-6 sm:top-8 right-8 sm:right-12 left-8 sm:left-12 flex items-center justify-between z-10 text-xs sm:text-sm text-inkMuted">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-burgundyRich"></span>
+        <span class="font-medium tracking-wide">إذاعة اللغة العربية</span>
+      </div>
+      <div id="slide-counter" class="font-medium tabular-nums bg-parchmentDeep/80 text-burgundyRich px-3 py-1 rounded-full border border-brassGold/40">
+        1 / 5
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 1: العنوان والمقدمة ==================== -->
+    <section class="slide active" data-duration="12000" aria-label="الشريحة 1: العنوان والمقدمة">
+      <div class="max-w-3xl mx-auto px-2 sm:px-6 flex flex-col items-center relative z-10">
+        <svg class="w-16 h-6 sm:w-20 sm:h-7 text-brassGold mb-3 sm:mb-4" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 15h34M62 15h34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M50 5l6 10-6 10-6-10z" stroke="#7A2E2E" stroke-width="1.5" fill="rgba(176,141,87,0.2)"/>
+        </svg>
+
+        <span class="inline-block px-4 py-1 mb-3 sm:mb-4 rounded-full bg-burgundyRich/10 border border-brassGold/50 text-burgundyRich text-xs sm:text-sm md:text-base font-medium">
+          إذاعة عن اللغة العربية
+        </span>
+
+        <h1 class="font-amiri text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-burgundyRich leading-tight mb-4 sm:mb-6">
+          العربية.. حكاية ما تملّ
+        </h1>
+
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-brassGold to-transparent mb-5 sm:mb-7"></div>
+
+        <div class="editorial-card rounded-xl px-6 py-5 sm:px-9 sm:py-6 max-w-2xl">
+          <p class="font-tajawal text-base sm:text-lg md:text-xl lg:text-2xl text-inkCharcoal leading-relaxed font-normal">
+            بسم الله الرحمن الرحيم، صباح الخير جميعًا. نقف اليوم أمام لغةٍ لم تكن يومًا مجرد وسيلة تواصل، بل وعاءً للفكر وجسرًا يجمع هويتنا.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: القرآن الكريم ==================== -->
+    <section class="slide" data-duration="11000" aria-label="الشريحة 2: القرآن الكريم">
+      <div class="max-w-3xl mx-auto px-2 sm:px-6 w-full flex flex-col items-center relative z-10">
+        <h2 class="font-amiri text-2xl sm:text-3xl md:text-4xl font-bold text-burgundyRich mb-6 sm:mb-8">
+          القرآن الكريم
+        </h2>
+
+        <div class="verse-frame rounded-xl px-6 py-8 sm:px-10 sm:py-11 md:px-14 md:py-14 w-full max-w-2xl relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-parchmentBg px-4 py-0.5 rounded-full border border-brassGold text-burgundyRich text-xs">
+            ۞
+          </div>
+          <p class="font-amiri text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-bold leading-[1.9] text-inkCharcoal">
+            «إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ»
+          </p>
+        </div>
+
+        <p class="font-amiri text-lg sm:text-xl md:text-2xl text-burgundyRich mt-6 sm:mt-8 tracking-wide">
+          صدق الله العظيم
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: أهميتها ==================== -->
+    <section class="slide" data-duration="13000" aria-label="الشريحة 3: أهميتها">
+      <div class="max-w-3xl mx-auto px-2 sm:px-6 flex flex-col items-center relative z-10">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-burgundyRich/10 border border-brassGold/60 flex items-center justify-center mb-4 sm:mb-5 text-burgundyRich">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+            <line x1="16" y1="8" x2="2" y2="22"></line>
+            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+          </svg>
+        </div>
+
+        <h2 class="font-amiri text-3xl sm:text-4xl md:text-5xl font-bold text-burgundyRich mb-5 sm:mb-6">
+          أهميتها
+        </h2>
+
+        <div class="editorial-card rounded-xl px-6 py-7 sm:px-10 sm:py-9 max-w-2xl">
+          <p class="font-tajawal text-lg sm:text-xl md:text-2xl text-inkCharcoal leading-[1.9] font-normal">
+            تتجلى عظمة العربية في قدرتها على احتضان أدق المعاني ببلاغةٍ وإيجاز، وفي كونها لسانًا يوحّد الفكر ويصنع وضوحًا حقيقيًا في العلم والعمل.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: اهتمام المملكة ==================== -->
+    <section class="slide" data-duration="15000" aria-label="الشريحة 4: اهتمام المملكة">
+      <div class="max-w-4xl mx-auto px-2 sm:px-6 w-full flex flex-col items-center relative z-10">
+        <h2 class="font-amiri text-3xl sm:text-4xl md:text-5xl font-bold text-burgundyRich mb-4 sm:mb-5 leading-snug">
+          اهتمام المملكة
+        </h2>
+
+        <div class="w-20 h-0.5 bg-brassGold mb-5 sm:mb-6"></div>
+
+        <div class="editorial-card rounded-xl px-6 py-6 sm:px-9 sm:py-8 max-w-3xl">
+          <p class="font-tajawal text-lg sm:text-xl md:text-2xl text-inkCharcoal leading-[1.9]">
+            لم يبقَ الاهتمام شعارًا؛ بل تجسّد في مجمع الملك سلمان العالمي للغة العربية، ومبادرات الرقمنة والذكاء الاصطناعي، وترسيخها في التعليم والثقافة لتبقى حاضرةً في كل زمان.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: الخاتمة ==================== -->
+    <section class="slide" data-duration="14000" aria-label="الشريحة 5: الخاتمة">
+      <div class="max-w-3xl mx-auto px-2 sm:px-6 flex flex-col items-center relative z-10">
+        <svg class="w-16 h-6 sm:w-20 sm:h-7 text-brassGold mb-4" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 15h34M62 15h34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M50 5l6 10-6 10-6-10z" stroke="#7A2E2E" stroke-width="1.5" fill="rgba(176,141,87,0.2)"/>
+        </svg>
+
+        <h2 class="font-amiri text-3xl sm:text-4xl md:text-5xl font-bold text-burgundyRich mb-5 sm:mb-6">
+          الخاتمة
+        </h2>
+
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-brassGold to-transparent mb-6 sm:mb-8"></div>
+
+        <div class="editorial-card rounded-xl px-6 py-6 sm:px-9 sm:py-7 max-w-2xl">
+          <p class="font-tajawal text-lg sm:text-xl md:text-2xl text-inkCharcoal leading-[1.9]">
+            تبقى العربية مسؤوليةً مشتركة تُصان بالممارسة والاعتزاز في تعليمنا وتقنياتنا؛ فهي الركيزة التي تحفظ أصالتنا. شكرًا لحسن استماعكم، والسلام عليكم ورحمة الله وبركاته.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Progress Dots inside stage -->
+    <div class="absolute bottom-6 inset-x-0 z-10 flex items-center justify-center gap-2.5" id="dots-container" role="tablist" aria-label="التنقل بين الشرائح"></div>
+  </main>
+
+  <!-- External Controls Toolbar -->
+  <nav class="mt-4 sm:mt-5 w-full max-w-[1200px] flex flex-wrap items-center justify-center sm:justify-between gap-2.5 px-1" aria-label="أدوات التحكم في العرض">
+    <!-- Prev / Next Navigation -->
+    <div class="flex items-center gap-2">
+      <button id="prev-btn" class="ctrl-btn px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-1.5 cursor-pointer" title="السابقة (سهم يمين)">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>السابقة</span>
+      </button>
+      <button id="next-btn" class="ctrl-btn px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-1.5 cursor-pointer" title="التالية (سهم يسار)">
+        <span>التالية</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Auto-play & Fullscreen -->
+    <div class="flex items-center gap-2">
+      <button id="autoplay-btn" class="ctrl-btn px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 cursor-pointer" title="تشغيل أو إيقاف العرض التلقائي (مسافة)">
+        <svg id="play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="pause-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+        <span id="autoplay-label">تشغيل تلقائي</span>
+      </button>
+
+      <button id="fullscreen-btn" class="ctrl-btn px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 cursor-pointer" title="ملء الشاشة">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span>ملء الشاشة</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Integrated Audio Synchronization Dock -->
+  <section class="audio-dock mt-3 w-full max-w-[1200px] rounded-xl px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3" aria-label="مشغّل الصوت ومزامنة الشرائح">
+    <div class="flex items-center gap-2.5 w-full md:w-auto flex-1">
+      <audio id="radioAudio" src="audio.mp3" controls preload="metadata" class="w-full max-w-md rounded-lg"></audio>
+      <button id="sync-lock-btn" type="button" class="ctrl-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer" aria-pressed="true" title="تبديل مزامنة الشرائح مع الصوت">
+        <span id="sync-lock-label">المزامنة: مفعّلة</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center md:items-end text-xs text-inkMuted gap-0.5">
+      <span id="audio-status" class="font-medium text-burgundyRich">في انتظار تشغيل audio.mp3</span>
+      <span id="audio-fallback" class="text-[11px] text-inkMuted hidden">
+        لم يتم العثور على <code>audio.mp3</code> بعد؛ ارفعيه بجانب الملف على GitHub أو استخدمي التنقل اليدوي.
+      </span>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsContainer = document.getElementById('dots-container');
+      const counter = document.getElementById('slide-counter');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const autoplayBtn = document.getElementById('autoplay-btn');
+      const autoplayLabel = document.getElementById('autoplay-label');
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      const progressBar = document.getElementById('autoplay-progress');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+      // Integrated audio & cue synchronization elements
+      const audio = document.getElementById('radioAudio');
+      const syncLockBtn = document.getElementById('sync-lock-btn');
+      const syncLockLabel = document.getElementById('sync-lock-label');
+      const audioStatus = document.getElementById('audio-status');
+      const audioFallback = document.getElementById('audio-fallback');
+
+      // Exact cues extracted from the Arabic broadcast recording (in seconds)
+      const cues = [
+        { time: 0.0,  slide: 0 },
+        { time: 10.0, slide: 1 },
+        { time: 21.0, slide: 2 },
+        { time: 35.0, slide: 3 },
+        { time: 51.0, slide: 4 }
+      ];
+
+      let currentIndex = 0;
+      let isPlaying = false;
+      let timerId = null;
+      let syncLocked = true;
+      let lastCueSlide = -1;
+      let isSyncingFromAudio = false;
+
+      // Create progress dots
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `الانتقال إلى الشريحة ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx, { source: 'manual' }));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+      function resetProgressAnimation(durationMs) {
+        progressBar.classList.remove('autoplay-bar-fill');
+        progressBar.style.width = '0%';
+        void progressBar.offsetWidth;
+        if (isPlaying) {
+          progressBar.style.setProperty('--slide-duration', `${durationMs}ms`);
+          progressBar.classList.add('autoplay-bar-fill');
+        }
+      }
+
+      function scheduleNext() {
+        clearTimeout(timerId);
+        if (!isPlaying) {
+          progressBar.classList.remove('autoplay-bar-fill');
+          progressBar.style.width = '0%';
+          return;
+        }
+        const duration = parseInt(slides[currentIndex].getAttribute('data-duration') || '10000', 10);
+        resetProgressAnimation(duration);
+        timerId = setTimeout(() => {
+          if (currentIndex < slides.length - 1) {
+            goToSlide(currentIndex + 1, { source: 'autoplay' });
+          } else {
+            toggleAutoplay(false);
+          }
+        }, duration);
+      }
+
+      function goToSlide(index, options = {}) {
+        const source = options.source || 'manual';
+        if (index < 0 || index >= slides.length) return;
+
+        slides[currentIndex].classList.remove('active');
+        dots[currentIndex].classList.remove('active');
+
+        currentIndex = index;
+
+        slides[currentIndex].classList.add('active');
+        dots[currentIndex].classList.add('active');
+        counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === slides.length - 1;
+
+        // If the user navigates manually while audio is playing, temporarily unlock
+        // sync so manual browsing does not fight the audio playback.
+        if (source === 'manual' && audio && !audio.paused && syncLocked && !isSyncingFromAudio) {
+          setSyncLock(false);
+          audioStatus.textContent = 'تنقل يدوي (المزامنة متوقفة مؤقتًا)';
+        }
+
+        if (isPlaying && source !== 'audio') {
+          scheduleNext();
+        }
+      }
+
+      function toggleAutoplay(forceState) {
+        isPlaying = typeof forceState === 'boolean' ? forceState : !isPlaying;
+        if (isPlaying) {
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          autoplayLabel.textContent = 'إيقاف مؤقت';
+          if (currentIndex === slides.length - 1) {
+            goToSlide(0, { source: 'autoplay' });
+          } else {
+            scheduleNext();
+          }
+        } else {
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          autoplayLabel.textContent = 'تشغيل تلقائي';
+          clearTimeout(timerId);
+          progressBar.classList.remove('autoplay-bar-fill');
+          progressBar.style.width = '0%';
+        }
+      }
+
+      function setSyncLock(locked) {
+        syncLocked = locked;
+        syncLockBtn.setAttribute('aria-pressed', String(syncLocked));
+        syncLockLabel.textContent = syncLocked ? 'المزامنة: مفعّلة' : 'المزامنة: متوقفة';
+        if (syncLocked && audio) {
+          lastCueSlide = -1;
+          syncSlideToAudioTime(audio.currentTime);
+        }
+      }
+
+      function getCueSlideForTime(currentTime) {
+        let activeSlide = cues[0].slide;
+        for (let i = 0; i < cues.length; i++) {
+          if (currentTime >= cues[i].time) {
+            activeSlide = cues[i].slide;
+          } else {
+            break;
+          }
+        }
+        return activeSlide;
+      }
+
+      function syncSlideToAudioTime(currentTime) {
+        if (!syncLocked) return;
+        const targetSlide = getCueSlideForTime(currentTime);
+        if (targetSlide !== lastCueSlide || targetSlide !== currentIndex) {
+          lastCueSlide = targetSlide;
+          isSyncingFromAudio = true;
+          goToSlide(targetSlide, { source: 'audio' });
+          isSyncingFromAudio = false;
+        }
+      }
+
+      // Audio event listeners for exact timeupdate synchronization
+      if (audio) {
+        audio.addEventListener('loadedmetadata', () => {
+          audioFallback.classList.add('hidden');
+          audioStatus.textContent = `جاهز للمزامنة (${audio.duration.toFixed(1)} ث)`;
+        });
+
+        audio.addEventListener('play', () => {
+          // Pause independent timer autoplay so audio clock stays authoritative
+          if (isPlaying) {
+            toggleAutoplay(false);
+          }
+          if (!syncLocked) {
+            setSyncLock(true);
+          }
+          audioStatus.textContent = 'يتم التشغيل والمزامنة مع الصوت';
+          syncSlideToAudioTime(audio.currentTime);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          if (!syncLocked) return;
+          syncSlideToAudioTime(audio.currentTime);
+          if (!audio.paused) {
+            audioStatus.textContent = `متزامن: ${audio.currentTime.toFixed(1)} ث — شريحة ${currentIndex + 1}`;
+          }
+        });
+
+        audio.addEventListener('seeked', () => {
+          if (!syncLocked) return;
+          lastCueSlide = -1;
+          syncSlideToAudioTime(audio.currentTime);
+        });
+
+        audio.addEventListener('pause', () => {
+          if (!audio.ended) {
+            audioStatus.textContent = `متوقف مؤقتًا عند ${audio.currentTime.toFixed(1)} ث`;
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          lastCueSlide = -1;
+          audioStatus.textContent = 'انتهى التسجيل الصوتي';
+        });
+
+        audio.addEventListener('error', () => {
+          audioFallback.classList.remove('hidden');
+          audioStatus.textContent = 'تعذّر تحميل audio.mp3';
+        });
+      }
+
+      syncLockBtn.addEventListener('click', () => {
+        setSyncLock(!syncLocked);
+        if (syncLocked) {
+          audioStatus.textContent = audio && !audio.paused
+            ? 'تمت إعادة تفعيل المزامنة مع الصوت'
+            : 'المزامنة جاهزة عند التشغيل';
+        } else {
+          audioStatus.textContent = 'المزامنة متوقفة (تنقل حر)';
+        }
+      });
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1, { source: 'manual' }));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1, { source: 'manual' }));
+      autoplayBtn.addEventListener('click', () => toggleAutoplay());
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          if (stage.requestFullscreen) {
+            stage.requestFullscreen();
+          } else if (stage.webkitRequestFullscreen) {
+            stage.webkitRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      });
+
+      // Keyboard navigation (RTL intuitive: ArrowLeft = Next, ArrowRight = Previous)
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'AUDIO' || e.target.tagName === 'INPUT')) return;
+        if (e.key === 'ArrowLeft') {
+          goToSlide(currentIndex + 1, { source: 'manual' });
+        } else if (e.key === 'ArrowRight') {
+          goToSlide(currentIndex - 1, { source: 'manual' });
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          toggleAutoplay();
+        }
+      });
+
+      goToSlide(0, { source: 'init' });
+    })();
+  </script>
+</body>
+</html>
